@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kowshalya P — Full Stack &amp; IoT Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0E1A;
+    --bg-alt: #0D1220;
+    --surface: #121A2E;
+    --surface-2: #16203A;
+    --line: #232F4A;
+    --copper: #C8793F;
+    --copper-bright: #E39257;
+    --teal: #3FD6C0;
+    --text: #EBEFF6;
+    --text-mute: #8B94AA;
+    --text-faint: #5B6478;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  ::selection{background:var(--copper); color:#0A0E1A;}
+
+  /* ---------- layout shell ---------- */
+  .rail{
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .trace{
+    position:absolute;
+    left:32px;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(to bottom, transparent, var(--line) 40px, var(--line) calc(100% - 40px), transparent);
+    z-index:0;
+  }
+  @media (max-width:640px){
+    .trace{display:none;}
+  }
+
+  section{
+    position:relative;
+    padding:100px 0 100px 48px;
+    z-index:1;
+  }
+  @media (max-width:640px){
+    section{padding:64px 0;}
+  }
+
+  .node{
+    position:absolute;
+    left:-5px;
+    top:104px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1.5px solid var(--copper);
+  }
+  .node::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:var(--copper);
+  }
+  @media (max-width:640px){
+    .node{display:none;}
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--copper-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:16px;
+    height:1px;
+    background:var(--copper);
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  h2{
+    font-size:clamp(26px,3.4vw,34px);
+    margin-bottom:36px;
+  }
+  p{color:var(--text-mute);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:120px 0 90px 48px;
+    min-height:82vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .hero-kicker{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .pulse-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(63,214,192,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,214,192,0.55);}
+    70%{box-shadow:0 0 0 9px rgba(63,214,192,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,214,192,0);}
+  }
+  .hero h1{
+    font-size:clamp(42px,7vw,74px);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--copper-bright);}
+  .hero-role{
+    font-family:var(--mono);
+    font-size:clamp(15px,2vw,18px);
+    color:var(--text-mute);
+    margin-bottom:30px;
+  }
+  .hero-desc{
+    max-width:560px;
+    font-size:16.5px;
+    margin-bottom:40px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13.5px;
+    padding:13px 22px;
+    border-radius:6px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{
+    background:var(--copper);
+    color:#0A0E1A;
+    font-weight:500;
+  }
+  .btn-primary:hover{background:var(--copper-bright); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-1px);}
+
+  .hero-stats{
+    display:flex;
+    gap:44px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+    max-width:600px;
+  }
+  .stat-num{
+    font-family:var(--display);
+    font-size:26px;
+    font-weight:600;
+    color:var(--teal);
+  }
+  .stat-label{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-top:4px;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  @media (max-width:720px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text p{font-size:15.5px; margin-bottom:16px; color:var(--text-mute);}
+  .about-text strong{color:var(--text); font-weight:500;}
+  .langs{
+    display:flex; gap:24px; margin-top:24px;
+  }
+  .lang-item{font-family:var(--mono); font-size:13px;}
+  .lang-item b{color:var(--text); display:block; font-size:14px; margin-bottom:2px;}
+  .honors{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .honors h3{font-size:14px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin-bottom:16px; font-weight:500;}
+  .honor-item{
+    display:flex; gap:12px; padding:10px 0;
+    border-top:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .honor-item:first-of-type{border-top:none;}
+  .honor-dot{color:var(--copper); flex-shrink:0;}
+
+  /* ---------- skills ---------- */
+  .skill-modules{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:16px;
+  }
+  .module{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    transition:border-color 0.2s ease;
+  }
+  .module:hover{border-color:var(--copper);}
+  .module-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:14px;
+  }
+  .module-title{font-family:var(--display); font-size:15.5px; font-weight:600;}
+  .module-tag{font-family:var(--mono); font-size:10.5px; color:var(--text-faint);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono);
+    font-size:12px;
+    padding:5px 10px;
+    border-radius:5px;
+    background:var(--surface-2);
+    color:var(--text-mute);
+    border:1px solid var(--line);
+  }
+
+  /* ---------- experience ---------- */
+  .job{
+    padding-bottom:36px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .job:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .job-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:16px; flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .job-title{font-family:var(--display); font-size:19px; font-weight:600;}
+  .job-org{color:var(--copper-bright); font-size:14.5px; margin-top:3px;}
+  .job-period{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    white-space:nowrap;
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:5px;
+  }
+  .job ul{margin-top:12px; padding-left:18px;}
+  .job li{font-size:14.5px; color:var(--text-mute); margin-bottom:6px;}
+  .job-badge{
+    display:inline-block; margin-top:10px;
+    font-family:var(--mono); font-size:11px;
+    color:var(--teal); border:1px solid rgba(63,214,192,0.35);
+    background:rgba(63,214,192,0.06);
+    padding:3px 9px; border-radius:5px;
+  }
+
+  /* ---------- projects ---------- */
+  .projects{
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .project{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .project-title{font-family:var(--display); font-size:19px; font-weight:600;}
+  .project-status{
+    font-family:var(--mono); font-size:11px; color:var(--teal);
+    border:1px solid rgba(63,214,192,0.35); padding:3px 9px; border-radius:5px;
+    height:fit-content;
+  }
+  .project p{font-size:14.5px; margin-bottom:6px;}
+  .project-stack{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;
+  }
+
+  /* ---------- education / certs ---------- */
+  .edu-item{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:20px 0; border-top:1px solid var(--line);
+  }
+  .edu-item:first-of-type{border-top:none;}
+  .edu-degree{font-family:var(--display); font-size:16.5px; font-weight:600;}
+  .edu-school{color:var(--text-mute); font-size:14px; margin-top:3px;}
+  .edu-meta{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-faint);
+    text-align:right; white-space:nowrap;
+  }
+
+  .cert-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:14px; margin-top:36px;
+  }
+  .cert{
+    border:1px solid var(--line); border-radius:8px; padding:16px 18px;
+    background:var(--surface);
+  }
+  .cert-name{font-size:14px; font-weight:500;}
+  .cert-meta{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-top:4px;}
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    text-align:left;
+  }
+  .contact h2{margin-bottom:16px;}
+  .contact-desc{max-width:480px; margin-bottom:40px; font-size:15.5px;}
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:14px;
+  }
+  .contact-card{
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; display:flex; flex-direction:column; gap:8px;
+    text-decoration:none; transition:border-color 0.2s ease, transform 0.15s ease;
+  }
+  .contact-card:hover{border-color:var(--copper); transform:translateY(-2px);}
+  .contact-label{font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em;}
+  .contact-value{font-size:14.5px; font-weight:500; word-break:break-word;}
+
+  footer{
+    padding:40px 0 40px 48px;
+    max-width:900px; margin:0 auto;
+    border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* section-num */
+  .section-num{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="trace"></div>
+
+  <section class="hero" id="top">
+    <div class="hero-kicker"><span class="pulse-dot"></span>Available for full-stack & IoT roles</div>
+    <h1>Kowshalya P<br><span>builds things that connect.</span></h1>
+    <div class="hero-role">Computer Science Engineering · React.js / Firebase / Spring Boot · IoT &amp; AI systems</div>
+    <p class="hero-desc">A final-stretch CS undergraduate who ships full-stack web apps and wires up hardware that actually helps people — from a bus-driver support portal to a child-safety smart watch.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:kowshalya1428@gmail.com">Email me →</a>
+      <a class="btn btn-ghost" href="https://github.com/Kowshi1428" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/kowshi-p-14oct" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">8.2</div><div class="stat-label">CGPA</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Internships</div></div>
+      <div><div class="stat-num">77.84%</div><div class="stat-label">TCS iON NQT</div></div>
+      <div><div class="stat-num">2027</div><div class="stat-label">Graduating</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="node"></div>
+    <div class="eyebrow">01 · About</div>
+    <h2>Software that ships, hardware that helps</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Computer Science undergraduate at <strong>Kamaraj College of Engineering and Technology</strong>, currently holding an <strong>8.2 CGPA</strong>. My core work is full-stack web development — React.js on the front end, Firebase and Spring Boot underneath — but I keep circling back to problems that need a physical sensor as much as a UI.</p>
+        <p>That mix shows up in my projects: a support portal for TNSTC bus drivers built entirely on Firebase, and a child-safety IoT smart watch that pairs GPS and SOS hardware with a live parent-facing dashboard. I've also trained in AI/ML fundamentals through the YBI Foundation.</p>
+        <p>I was recognised with the <strong>Contributor Award</strong> and the <strong>Achievers Day Award</strong> at Kamaraj College, and scored <strong>77.84%</strong> on the TCS iON National Qualifier Test.</p>
+        <div class="langs">
+          <div class="lang-item"><b>Tamil</b>Native</div>
+          <div class="lang-item"><b>English</b>Fluent</div>
+        </div>
+      </div>
+      <div class="honors">
+        <h3>Recognition</h3>
+        <div class="honor-item"><span class="honor-dot">◆</span>Contributor Award — Kamaraj College of Engineering and Technology</div>
+        <div class="honor-item"><span class="honor-dot">◆</span>Achievers Day Award — Kamaraj College of Engineering and Technology</div>
+        <div class="honor-item"><span class="honor-dot">◆</span>77.84% — TCS iON National Qualifier Test 2025/26</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="node"></div>
+    <div class="eyebrow">02 · Skills</div>
+    <h2>Toolkit</h2>
+    <div class="skill-modules">
+      <div class="module">
+        <div class="module-head"><span class="module-title">Languages</span><span class="module-tag">CORE</span></div>
+        <div class="chip-row"><span class="chip">Java</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div class="module">
+        <div class="module-head"><span class="module-title">Web</span><span class="module-tag">FRONTEND</span></div>
+        <div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React.js</span></div>
+      </div>
+      <div class="module">
+        <div class="module-head"><span class="module-title">Backend & data</span><span class="module-tag">SERVER</span></div>
+        <div class="chip-row"><span class="chip">Spring Boot</span><span class="chip">Firebase</span><span class="chip">MySQL</span></div>
+      </div>
+      <div class="module">
+        <div class="module-head"><span class="module-title">AI / ML</span><span class="module-tag">APPLIED</span></div>
+        <div class="chip-row"><span class="chip">ML fundamentals</span><span class="chip">AI applications</span></div>
+      </div>
+      <div class="module">
+        <div class="module-head"><span class="module-title">IoT & hardware</span><span class="module-tag">PHYSICAL</span></div>
+        <div class="chip-row"><span class="chip">Wearable sensors</span><span class="chip">GPS modules</span><span class="chip">SOS systems</span></div>
+      </div>
+      <div class="module">
+        <div class="module-head"><span class="module-title">Tools</span><span class="module-tag">WORKFLOW</span></div>
+        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="node"></div>
+    <div class="eyebrow">03 · Experience</div>
+    <h2>Where I've worked</h2>
+
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <div class="job-title">Full Stack Web Developer Intern</div>
+          <div class="job-org">SG Technologie · Remote</div>
+        </div>
+        <div class="job-period">Feb — Apr 2026</div>
+      </div>
+      <ul>
+        <li>Built and deployed full-stack web applications using React.js with a Firebase real-time backend.</li>
+        <li>Implemented responsive UI/UX across multiple projects, with performance rated commendable by the Founder/MD.</li>
+      </ul>
+      <span class="job-badge">Certified · ID SGT-INT-FEBAPR-2026-005</span>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <div class="job-title">Website Development Intern</div>
+          <div class="job-org">Autosec Nextgen Pvt Ltd · Madurai</div>
+        </div>
+        <div class="job-period">2024</div>
+      </div>
+      <ul>
+        <li>Developed responsive web pages using HTML, CSS, and JavaScript for client projects.</li>
+        <li>Gained hands-on exposure to modern web development workflows and best practices.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <div class="job-title">Artificial Intelligence Intern</div>
+          <div class="job-org">YBI Foundation</div>
+        </div>
+        <div class="job-period">2024</div>
+      </div>
+      <ul>
+        <li>Completed training in AI fundamentals, machine learning algorithms, and practical AI applications.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="node"></div>
+    <div class="eyebrow">04 · Projects</div>
+    <h2>Things I've built</h2>
+    <div class="projects">
+      <div class="project">
+        <div class="project-top">
+          <div class="project-title">TNSTC driver & conductor support portal</div>
+          <span class="project-status">Completed</span>
+        </div>
+        <p>A full-stack support portal for TNSTC bus drivers and conductors, built around four core modules: a stress-relief chatbot, emergency help, a complaint box, and a "know your rights" legal awareness section.</p>
+        <p>Bilingual (Tamil–English) interface with a theme toggle for accessibility, backed by Firebase for real-time support across every module — aimed at improving driver safety and day-to-day operations.</p>
+        <div class="project-stack">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Firebase</span>
+        </div>
+      </div>
+      <div class="project">
+        <div class="project-top">
+          <div class="project-title">Child safety IoT smart watch</div>
+          <span class="project-status">Completed</span>
+        </div>
+        <p>A wearable IoT device combining SOS alerts, real-time GPS tracking, and tamper detection to keep parents informed of a child's safety.</p>
+        <p>Integrated hardware sensors with a software interface, feeding a real-time monitoring dashboard for parents.</p>
+        <div class="project-stack">
+          <span class="chip">IoT (GPS, SOS)</span><span class="chip">Hardware-software integration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="node"></div>
+    <div class="eyebrow">05 · Education & certifications</div>
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Bachelor of Engineering — Computer Science & Engineering</div>
+        <div class="edu-school">Kamaraj College of Engineering and Technology, Virudhunagar</div>
+      </div>
+      <div class="edu-meta">2023 — 2027<br>CGPA 8.2 (up to sem 5)</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-school">CEOA Matriculation Higher Secondary School, Madurai</div>
+      </div>
+      <div class="edu-meta">2023<br>74%</div>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert"><div class="cert-name">TCS iON NQT</div><div class="cert-meta">Score 77.84% · National Qualifier Test 2025/26</div></div>
+      <div class="cert"><div class="cert-name">React.js</div><div class="cert-meta">Certified · 2025</div></div>
+      <div class="cert"><div class="cert-name">Java Programming</div><div class="cert-meta">Certified · 2024</div></div>
+      <div class="cert"><div class="cert-name">Client Server Programming</div><div class="cert-meta">Certified · 2024</div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="node"></div>
+    <div class="eyebrow">06 · Contact</div>
+    <h2>Let's build something</h2>
+    <p class="contact-desc">Open to full-stack and IoT-adjacent roles, internships, and collaborations. The fastest way to reach me is email.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:kowshalya1428@gmail.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">kowshalya1428@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+918344678760">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+91 83446 78760</span>
+      </a>
+      <a class="contact-card" href="https://github.com/Kowshi1428" target="_blank" rel="noopener">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">Kowshi1428</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/kowshi-p-14oct" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">kowshi-p-14oct</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Kowshalya P · Virudhunagar, Tamil Nadu</span>
+    <span>Built for the next opportunity</span>
+  </footer>
+</div>
+
+</body>
+</html>
